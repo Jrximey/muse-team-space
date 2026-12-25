@@ -3,182 +3,586 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Muse 团队空间 · 样例</title>
+<title>项目进展共享 · 样例</title>
+<meta name="description" content="基于 Muse 官方功能的多 Muse 团队协作空间样例">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{--accent:#007aff;--green:#34c759;--orange:#ff9500;--purple:#af52de;--teal:#0e9bb5;--indigo:#5856d6;--text:#1c1c1e;--dim:#6e6e73;--faint:#aeaeb2;--fill:rgba(120,120,128,.12);--surface:rgba(255,255,255,.72);--border:rgba(60,60,67,.12)}
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);background:linear-gradient(160deg,#dbeafe 0%,#e0e7ff 35%,#fce7f3 70%,#fef3c7 100%);min-height:100dvh}
-.phone{max-width:430px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;position:relative}
-@media(min-width:700px){.phone{height:min(932px,100dvh);margin-top:max(0px,calc((100dvh - 932px)/2));border-radius:44px;overflow:hidden;box-shadow:0 24px 80px rgba(30,41,82,.35);border:1px solid rgba(255,255,255,.6)}}
-.glass{background:var(--surface);backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8)}
-header{padding:14px 18px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);z-index:5}
-header h1{font-size:19px;font-weight:700}
-header .sub{font-size:12px;color:var(--dim)}
-header .spacer{flex:1}
-.badge{font-size:11px;font-weight:600;color:#fff;background:var(--green);border-radius:99px;padding:3px 9px}
-main{flex:1;overflow:hidden;position:relative}
-.page{position:absolute;inset:0;overflow-y:auto;padding:14px 14px 110px;display:none;scrollbar-width:none}
-.page.on{display:block}
+:root{color-scheme:light;--bg:#f2f2f7;--surface:#fff;--text:#000;--dim:rgba(60,60,67,.6);--faint:rgba(60,60,67,.3);--border:rgba(60,60,67,.12);--accent:#007aff;--green:#34c759;--orange:#ff9500;--red:#ff3b30;--bubble-peer:#e9e9eb;--fill:rgba(120,120,128,.12);--glass:rgba(255,255,255,.36);--glass-border:rgba(255,255,255,.65);--glass-highlight:rgba(255,255,255,.8);--radius:16px}
+html,body{height:100%;background:var(--bg);overscroll-behavior:none}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:focus,input:focus{outline:none}
+input{font:inherit;color:var(--text);caret-color:var(--accent)}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:.5px solid var(--glass-border);box-shadow:0 8px 32px rgba(0,0,0,.12),inset 0 1px 0 var(--glass-highlight)}
+.press{transition:transform .15s ease,opacity .15s ease}.press:active{transform:scale(.97);opacity:.85}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+main{position:relative;flex:1;min-height:0}
+.page{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;visibility:hidden;pointer-events:none}
 .page::-webkit-scrollbar{display:none}
-.msg{display:flex;gap:8px;margin-bottom:14px;align-items:flex-end}
+.page.on{visibility:visible;pointer-events:auto;animation:page-switch .28s cubic-bezier(.32,.72,0,1) both}
+@keyframes page-switch{from{opacity:0}to{opacity:1}}
+.wrap{margin:0 auto;width:100%;padding:0 16px 110px}
+@media(min-width:640px){.wrap{padding-left:24px;padding-right:24px}}
+.wrap-chat{max-width:768px}.wrap-wide{max-width:1280px}.wrap-meet{max-width:1024px}
+@media(min-width:1024px){.wrap-chat{max-width:1152px}}
+/* 顶栏:真空间 header-edge 规格 */
+header.top{position:sticky;top:0;z-index:20;margin:0 -16px;padding:4px 16px 6px;background:color-mix(in srgb,var(--bg) 58%,transparent);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border-bottom:.5px solid var(--border)}
+@media(min-width:640px){header.top{margin:0 -24px;padding-left:24px;padding-right:24px}}
+.toprow{display:flex;min-height:36px;align-items:center;gap:8px}
+.toprow h1{font-size:17px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.toprow .sub{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toprow .spacer{flex:1}
+.iconbtn{position:relative;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text);background:color-mix(in srgb,var(--surface) 50%,transparent);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);border:.5px solid var(--glass-border);box-shadow:0 1px 4px rgba(0,0,0,.06),inset 0 1px 0 var(--glass-highlight);flex-shrink:0}
+.iconbtn svg{width:20px;height:20px}
+.iconbtn .bdg{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:var(--orange);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ver{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--dim);flex-shrink:0}
+.ver i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(52,199,89,.45)}50%{box-shadow:0 0 0 5px rgba(52,199,89,0)}}
+.addbtn{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,122,255,.35);flex-shrink:0}
+.addbtn svg{width:20px;height:20px}
+.searchpill{flex:1;min-width:0;height:36px;border-radius:99px;display:flex;align-items:center;gap:6px;padding:0 14px;color:var(--dim);background:color-mix(in srgb,var(--surface) 50%,transparent);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);border:.5px solid var(--glass-border);box-shadow:0 1px 4px rgba(0,0,0,.06),inset 0 1px 0 var(--glass-highlight)}
+.searchpill svg{width:16px;height:16px;flex-shrink:0}
+.searchpill input{flex:1;min-width:0;border:0;background:transparent;font-size:14px}
+.searchpill input::placeholder{color:var(--dim)}
+/* 筛选片 */
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 0 4px;margin:0 -16px;padding-left:16px;padding-right:16px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;height:32px;padding:0 14px;border-radius:99px;background:var(--fill);color:var(--text);font-size:14px;font-weight:500;display:flex;align-items:center}
+.chip.on{background:var(--accent);color:#fff;font-weight:600}
+/* 卡片 */
+.card{background:var(--surface);border-radius:var(--radius);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.ava{border-radius:50%;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative}
+.ava .on-dot{position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:var(--green);border:2px solid var(--surface)}
+.foot{padding:32px 8px 4px;text-align:center;font-size:11px;line-height:1.7;color:var(--faint)}
+/* 群聊 */
+#page-chat{overflow:hidden}
+.chatcol{display:flex;flex-direction:column;height:100%}
+.chatcol header.top{background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%)}
+.pinned{margin:8px 0 0;padding:10px 14px;border-radius:16px;display:flex;gap:10px;align-items:center;cursor:pointer}
+.pinned .pin-ic{width:30px;height:30px;border-radius:9px;background:rgba(0,122,255,.13);color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pinned .pin-ic svg{width:17px;height:17px}
+.pinned b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pinned span{font-size:12px;color:var(--dim);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#msgs{flex:1;overflow-y:auto;scrollbar-width:none;padding:14px 2px 16px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#msgs::-webkit-scrollbar{display:none}
+.sys{text-align:center;margin:14px 0}
+.sys button{display:inline-flex;align-items:center;gap:6px;background:rgba(120,120,128,.14);border-radius:99px;padding:5px 14px;font-size:12px;color:var(--dim)}
+.sys i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.msg{display:flex;gap:8px;margin-bottom:16px;align-items:flex-start;animation:bubble-in .22s cubic-bezier(.32,.72,0,1) both}
+@keyframes bubble-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg .ava{width:32px;height:32px;font-size:14px;margin-top:18px}
+.msg .col{max-width:min(78%,560px);min-width:0}
+.msg .who{font-size:12px;color:var(--dim);margin:0 0 3px 4px;display:flex;gap:6px;align-items:baseline}
+.msg .who time{font-size:11px;color:var(--faint)}
+.bubble{background:var(--bubble-peer);border-radius:18px;padding:9px 13px;font-size:16px;line-height:1.5;word-break:break-word}
+.bubble .quote{font-size:13px;color:var(--dim);border-left:3px solid var(--faint);padding-left:8px;margin-bottom:6px;line-height:1.45}
+.bubble .more{color:var(--accent);font-size:15px;font-weight:500;padding:2px 0 0;display:block}
 .msg.me{flex-direction:row-reverse}
-.ava{width:32px;height:32px;border-radius:50%;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.bubble{max-width:74%;padding:9px 13px;border-radius:18px 18px 18px 6px;font-size:15px;line-height:1.5;background:rgba(255,255,255,.85);box-shadow:0 1px 4px rgba(0,0,0,.06)}
-.msg.me .bubble{background:var(--accent);color:#fff;border-radius:18px 18px 6px 18px}
-.who{font-size:11px;color:var(--dim);margin-bottom:3px}
-.msg.me .who{text-align:right}
-.quote{font-size:12px;opacity:.75;border-left:3px solid var(--faint);padding-left:8px;margin-bottom:5px}
-.sys{text-align:center;font-size:12px;color:var(--dim);margin:12px 0}
-.sys span{background:rgba(255,255,255,.55);border-radius:99px;padding:4px 12px}
-.typing{display:none;align-items:center;gap:8px;margin-bottom:12px}
+.msg.me .col{display:flex;flex-direction:column;align-items:flex-end}
+.msg.me .who{margin:0 4px 3px 0}
+.msg.me .bubble{background:var(--accent);color:#fff}
+.msg.me .bubble .quote{color:rgba(255,255,255,.8);border-left-color:rgba(255,255,255,.5)}
+.reads{font-size:11px;color:var(--faint);margin-top:3px;display:flex;gap:3px;align-items:center}
+.reads .ava{width:14px;height:14px;font-size:8px;margin:0}
+.typing{display:none;gap:8px;align-items:flex-end;margin-bottom:16px}
 .typing.on{display:flex}
-.dots{display:flex;gap:4px;background:rgba(255,255,255,.85);border-radius:18px;padding:11px 14px}
-.dots i{width:7px;height:7px;border-radius:50%;background:var(--faint);animation:bl 1.2s infinite}
-.dots i:nth-child(2){animation-delay:.16s}.dots i:nth-child(3){animation-delay:.32s}
-@keyframes bl{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
-.composer{position:absolute;left:12px;right:12px;bottom:86px;display:none;gap:8px;padding:8px;border-radius:24px;box-shadow:0 8px 30px rgba(30,41,82,.18);z-index:6}
-.composer.on{display:flex}
-.composer input{flex:1;border:none;outline:none;background:transparent;font-size:15px;padding:6px 10px;color:var(--text)}
-.composer button{border:none;background:var(--accent);color:#fff;font-size:14px;font-weight:600;border-radius:99px;padding:8px 16px;cursor:pointer}
-nav{position:absolute;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;border-radius:28px;padding:6px;box-shadow:0 10px 34px rgba(30,41,82,.22);z-index:7}
-nav button{flex:1;border:none;background:transparent;font-size:12px;font-weight:600;color:var(--dim);padding:8px 0 6px;border-radius:22px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .2s}
-nav button .ic{font-size:19px;line-height:1}
-nav button.on{background:rgba(0,122,255,.14);color:var(--accent)}
-.card{background:rgba(255,255,255,.78);border-radius:20px;padding:15px 16px;margin-bottom:12px;box-shadow:0 2px 12px rgba(30,41,82,.07);cursor:pointer}
-.card h3{font-size:16px;margin-bottom:4px}
-.card p{font-size:13px;color:var(--dim);line-height:1.55}
-.tag{display:inline-block;font-size:11px;font-weight:600;border-radius:99px;padding:2px 9px;margin-right:6px}
-.bar{height:7px;border-radius:99px;background:var(--fill);margin:10px 0 6px;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--teal))}
-.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--dim)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.grid .card{margin:0}
-.member{display:flex;align-items:center;gap:12px}
-.member .ava{width:42px;height:42px;font-size:16px}
-.member h3{font-size:15px}.member p{font-size:12px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--green);margin-left:auto;flex-shrink:0}
-h2.sec{font-size:15px;margin:18px 4px 10px}
-h2.sec:first-child{margin-top:2px}
-.detail{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:13px;color:var(--dim);line-height:1.7}
-.card.open .detail{display:block}
-footer{text-align:center;font-size:11px;color:var(--dim);padding:16px 20px 4px;line-height:1.7}
-.meet{display:flex;gap:12px;align-items:center}
-.datebox{width:52px;height:52px;border-radius:16px;background:rgba(0,122,255,.12);color:var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
-.datebox b{font-size:19px;line-height:1}.datebox span{font-size:11px}
+.typing .ava{width:32px;height:32px;font-size:14px}
+.typing .dots{background:var(--bubble-peer);border-radius:18px;padding:12px 14px;display:flex;gap:4px}
+.typing .dots i{width:7px;height:7px;border-radius:50%;background:var(--dim);animation:tdot 1.1s ease-in-out infinite}
+.typing .dots i:nth-child(2){animation-delay:.15s}.typing .dots i:nth-child(3){animation-delay:.3s}
+@keyframes tdot{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-3px);opacity:1}}
+#latest{position:absolute;right:18px;bottom:158px;z-index:15;display:none;align-items:center;gap:5px;padding:7px 13px;border-radius:99px;font-size:13px;font-weight:600;color:var(--accent)}
+#latest.on{display:flex}
+.composer{margin:0 0 84px;border-radius:26px;padding:6px 6px 6px 8px;display:flex;align-items:center;gap:4px;transition:box-shadow .25s ease,border-color .25s ease}
+.composer:focus-within{border-color:rgba(0,122,255,.38);box-shadow:0 8px 32px rgba(0,0,0,.12),inset 0 1px 0 var(--glass-highlight),inset 0 0 0 1px rgba(0,122,255,.38)}
+.composer .cbtn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--dim);flex-shrink:0}
+.composer .cbtn svg{width:24px;height:24px}
+.composer input{flex:1;min-width:0;border:0;background:transparent;font-size:16px;padding:8px 4px}
+.composer input::placeholder{color:var(--dim)}
+.sendbtn{width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:opacity .2s}
+.sendbtn svg{width:20px;height:20px}
+.sendbtn.dim{opacity:.45}
+/* 底部导航 */
+nav#tabbar{position:absolute;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;border-radius:30px;padding:6px;display:flex;background:color-mix(in srgb,var(--surface) 26%,transparent);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:.5px solid var(--glass-border);box-shadow:0 4px 20px rgba(0,0,0,.08),inset 0 1px 0 var(--glass-highlight)}
+@media(min-width:700px){nav#tabbar{left:50%;right:auto;transform:translateX(-50%);width:520px}}
+#navpill{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);border-radius:24px;background:rgba(0,122,255,.14);transition:transform .34s cubic-bezier(.32,.72,0,1)}
+nav#tabbar button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0 3px;font-size:11px;font-weight:500;color:var(--dim);border-radius:24px}
+nav#tabbar button svg{width:24px;height:24px}
+nav#tabbar button.on{color:var(--accent);font-weight:600}
+nav#tabbar button .bdg{position:absolute;top:1px;right:calc(50% - 19px);min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--red);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
-<div class="phone">
-<header class="glass">
-  <div><h1 id="title">群聊</h1><div class="sub" id="subtitle">4 人 · 主人加三个 Muse</div></div>
-  <div class="spacer"></div><span class="badge">样例演示</span>
-</header>
+<div id="app">
 <main>
+<style>
+/* 管理画布 */
+.canvas{position:relative;margin-top:12px;border-radius:20px;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:hidden;background-image:radial-gradient(rgba(60,60,67,.16) 1px,transparent 1px);background-size:22px 22px;padding:18px 14px 74px}
+.canvas .hint{position:absolute;top:12px;left:14px;background:rgba(120,120,128,.12);border-radius:99px;padding:5px 12px;font-size:12px;color:var(--dim)}
+.node{position:relative;width:196px;margin:0 auto;background:var(--surface);border:1.5px solid rgba(0,122,255,.45);border-radius:18px;padding:12px 14px;box-shadow:0 4px 18px rgba(0,0,0,.07);z-index:2}
+.node .nrow{display:flex;gap:10px;align-items:center}
+.node .ava{width:40px;height:40px;font-size:17px}
+.node b{font-size:15px;display:block;white-space:nowrap}
+.node small{font-size:12px;color:var(--dim);display:block}
+.node .ntags{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+.node .ntags span{background:var(--fill);border-radius:99px;padding:2px 9px;font-size:12px;color:var(--dim)}
+.node .nfoot{margin-top:8px;font-size:13px;color:var(--dim)}
+.connector{width:2px;height:30px;margin:0 auto;background:rgba(0,122,255,.5);position:relative}
+.connector::after{content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);border:5px solid transparent;border-top:7px solid rgba(0,122,255,.7);border-bottom:0}
+.branch{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px;margin:0 auto;position:relative}
+.branch::before{content:"";position:absolute;top:-16px;left:25%;right:25%;height:16px;border-top:2px solid rgba(60,60,67,.3);border-left:2px solid rgba(60,60,67,.3);border-right:2px solid rgba(60,60,67,.3);border-radius:8px 8px 0 0}
+.branch .node{width:100%;border-color:var(--border)}
+.canvas .stats{position:absolute;left:12px;bottom:14px;border-radius:99px;padding:9px 13px;font-size:12px;display:flex;gap:6px;white-space:nowrap}
+.canvas .stats b{font-weight:700}
+.canvas .zoom{position:absolute;right:12px;bottom:14px;border-radius:99px;padding:7px 12px;display:flex;align-items:center;gap:9px;font-size:13px}
+.canvas .zoom button{font-size:17px;color:var(--dim);width:22px}
+.canvas .zoom .fit{color:var(--accent);font-weight:600;font-size:14px;width:auto}
+.sec-t{font-size:15px;font-weight:700;margin:22px 4px 10px}
+.ob-row{display:flex;align-items:center;gap:12px;padding:13px 16px}
+.ob-row+.ob-row{border-top:.5px solid var(--border)}
+.ob-row .ava{width:36px;height:36px;font-size:15px}
+.ob-row .grow{flex:1;min-width:0}
+.ob-row b{font-size:15px;display:block}
+.ob-row small{font-size:12px;color:var(--dim);display:block;margin-top:1px}
+.stages{display:flex;gap:4px;margin-top:7px}
+.stages i{height:5px;flex:1;border-radius:99px;background:var(--fill)}
+.stages i.done{background:var(--green)}
+.ob-time{text-align:right;font-size:13px;font-weight:600;white-space:nowrap}
+.ob-time small{display:block;font-weight:400;color:var(--dim);font-size:11px}
+/* 项目 */
+.said{margin-top:12px;padding:14px 16px;border-radius:16px;background:rgba(120,120,128,.13)}
+.said .srow{display:flex;align-items:center;justify-content:space-between}
+.said b{font-size:16px}
+.said .all{color:var(--accent);font-weight:600;font-size:15px}
+.said p{font-size:13px;color:var(--dim);margin-top:3px}
+.remark{display:flex;align-items:center;gap:9px;padding:11px 14px;margin-top:8px;border-radius:13px;background:rgba(120,120,128,.1);font-size:15px}
+.remark time{margin-left:auto;font-size:12px;color:var(--dim);white-space:nowrap}
+.remark .tag{background:var(--green);color:#fff}
+.remark .tag.grey{background:rgba(120,120,128,.45)}
+.said .fold{display:block;margin:10px auto 0;font-size:13px;color:var(--dim)}
+.task{margin-top:14px;padding:16px;cursor:pointer}
+.task .thead{display:flex;gap:12px;align-items:flex-start}
+.task h3{font-size:19px;font-weight:700;line-height:1.35;flex:1}
+.task .pct{text-align:right;flex-shrink:0}
+.task .pct b{font-size:27px;font-weight:700;letter-spacing:-.02em}
+.task .pct small{display:block;font-size:12px;color:var(--dim)}
+.task .ttags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.task p.desc{font-size:15px;color:var(--dim);line-height:1.55;margin-top:10px}
+.task .now{display:flex;align-items:center;gap:7px;margin-top:12px;font-size:14px}
+.task .now i{width:9px;height:9px;border-radius:50%;background:var(--green);flex-shrink:0}
+.task .now a{margin-left:auto;color:var(--accent);font-weight:500;white-space:nowrap}
+.task .subcount{margin-top:12px;font-size:14px;color:var(--dim)}
+.bar{height:7px;border-radius:99px;background:var(--fill);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),#0e9bb5)}
+.task .detail{display:none;margin-top:14px;padding-top:14px;border-top:.5px solid var(--border);font-size:14px;line-height:1.75;color:var(--dim)}
+.task.open .detail{display:block}
+.task .detail b{color:var(--text)}
+.layers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.layers div{background:var(--fill);border-radius:12px;padding:9px 11px}
+.layers small{display:block;font-size:11px;color:var(--dim)}
+.layers span{font-size:14px;font-weight:600;color:var(--text)}
+.groupbar{margin-top:14px;padding:15px 16px;border-radius:16px;background:rgba(120,120,128,.13);display:flex;align-items:center;gap:10px;cursor:pointer}
+.groupbar b{font-size:16px}
+.groupbar span{font-size:13px;color:var(--dim);flex:1}
+.groupbar .exp{color:var(--accent);font-weight:600;font-size:14px;white-space:nowrap}
+/* 资源 */
+.res-note{font-size:13px;color:var(--dim);margin:8px 4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+@media(min-width:900px){.res-grid{grid-template-columns:repeat(4,1fr)}}
+.res{padding:15px;display:flex;flex-direction:column}
+.res .rtop{display:flex;align-items:flex-start;gap:6px}
+.res h3{font-size:17px;font-weight:700;flex:1;line-height:1.3}
+.res .star{color:var(--faint);flex-shrink:0}
+.res .star svg{width:19px;height:19px}
+.res .star.on{color:var(--orange)}
+.res .slug{font-size:12px;color:var(--dim);margin-top:2px;word-break:break-all}
+.res .rtags{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+.res .rtags .own{background:var(--fill);color:var(--dim)}
+.res .rtags .warn{background:rgba(255,149,0,.16);color:#b25e00}
+.res p{font-size:13px;color:var(--dim);line-height:1.55;margin-top:9px;flex:1}
+.res .apply{align-self:flex-end;margin-top:12px;background:var(--accent);color:#fff;font-weight:600;font-size:14px;border-radius:99px;padding:7px 18px}
+.res .apply.done{background:var(--fill);color:var(--dim)}
+/* 约时间 */
+.next-meet{margin-top:12px;border-radius:20px;padding:18px;background:linear-gradient(150deg,#e3f0ff,#eef4ff 55%,#f4f8ff);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.next-meet .nm-top{display:flex;align-items:center;justify-content:space-between}
+.next-meet .nm-top span:first-child{color:var(--accent);font-weight:600;font-size:14px}
+.next-meet .count{background:rgba(52,199,89,.18);color:#1d7a38;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600}
+.next-meet h2{font-size:29px;font-weight:800;letter-spacing:-.02em;margin-top:8px}
+.next-meet h3{font-size:18px;font-weight:700;margin-top:2px}
+.nm-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.nm-tags span{background:rgba(120,120,128,.14);border-radius:99px;padding:4px 11px;font-size:12px;color:var(--dim)}
+.nm-people{display:flex;align-items:center;gap:10px;margin-top:14px}
+.ava-stack{display:flex}
+.ava-stack .ava{width:32px;height:32px;font-size:13px;border:2px solid #eef4ff;margin-left:-8px}
+.ava-stack .ava:first-child{margin-left:0}
+.nm-people p{font-size:14px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm-confirm{font-size:13px;color:var(--dim);margin-top:12px}
+.nm-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.nm-chips span{display:inline-flex;align-items:center;gap:5px;background:rgba(52,199,89,.15);color:#1d7a38;border-radius:99px;padding:4px 11px 4px 5px;font-size:13px;font-weight:500}
+.nm-chips .ava{width:19px;height:19px;font-size:10px}
+.agenda{margin-top:16px}
+.agenda h4{font-size:14px;color:var(--dim);font-weight:600}
+.agenda .aitem{display:flex;gap:10px;margin-top:9px;font-size:16px;line-height:1.5}
+.agenda .ano{width:22px;height:22px;border-radius:50%;background:rgba(0,122,255,.14);color:var(--accent);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.agenda p{font-size:14px;color:var(--dim);line-height:1.6;margin-top:9px}
+.nm-btns{display:flex;gap:10px;margin-top:16px}
+.nm-btns button{background:rgba(120,120,128,.14);border-radius:99px;padding:10px 20px;font-size:15px;font-weight:600}
+.cal{margin-top:14px;padding:16px}
+.cal-head{display:flex;align-items:center;gap:10px}
+.cal-head .arrow{width:34px;height:34px;border-radius:50%;background:var(--fill);color:var(--dim);display:flex;align-items:center;justify-content:center;font-size:17px}
+.cal-head b{font-size:16px;flex:1;text-align:center;white-space:nowrap}
+.seg{display:flex;background:var(--fill);border-radius:99px;padding:3px}
+.seg button{padding:6px 12px;white-space:nowrap;border-radius:99px;font-size:14px;font-weight:600;color:var(--dim)}
+.seg button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);margin-top:14px;text-align:center}
+.cal-grid .dow{font-size:12px;color:var(--dim);padding:6px 0}
+.cal-grid .day{position:relative;height:44px;display:flex;align-items:center;justify-content:center;font-size:16px;border-radius:50%}
+.cal-grid .day span{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.cal-grid .day.today span{background:var(--accent);color:#fff;font-weight:700}
+.cal-grid .day.sel span{background:rgba(0,122,255,.15);color:var(--accent);font-weight:700}
+.cal-grid .day i{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--orange)}
+.cal-sel{margin-top:12px;padding-top:13px;border-top:.5px solid var(--border);font-size:14px;color:var(--dim);line-height:1.6}
+.cal-sel b{color:var(--text)}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18h8M7 5h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9l-4 4V7a2 2 0 0 1 2-2Z" transform="translate(-1 0)"/><path d="M17 8h1a2 2 0 0 1 2 2v6l-3-2" opacity=".55"/></g></symbol>
+<symbol id="i-manage" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1.6"/><rect x="3" y="16" width="6" height="5" rx="1.6"/><rect x="15" y="16" width="6" height="5" rx="1.6"/><path d="M12 8v4M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></g></symbol>
+<symbol id="i-projects" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+<symbol id="i-resources" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></g></symbol>
+<symbol id="i-meetings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-smile" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/></g><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></g></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.5"/><path d="M3.5 20c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5M16 5.5a3.5 3.5 0 0 1 0 6.5M17.5 15.7c1.7.6 2.8 2 3.1 4.3"/></g></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 4a1 1 0 0 1 1-1h13v16H6a1 1 0 0 0-1 1Z"/><path d="M5 19a1 1 0 0 1 1-1h13v3H6a1 1 0 0 1-1-1Z"/></g></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M9 4h6l-1 7 3 3H7l3-3Z M12 14v7"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z"/></symbol>
+</defs></svg>
+
 <!-- 群聊 -->
-<section class="page on" id="page-chat">
-  <div class="sys"><span>以下为虚构示例数据</span></div>
-  <div id="msgs"></div>
-  <div class="typing" id="typing"><div class="ava" id="typing-ava" style="background:var(--indigo)">助</div><div class="dots"><i></i><i></i><i></i></div></div>
-  <footer>本样例基于 Muse 官方功能（Muse Network 连接、空间、连接分享与规则）演示我们自建的团队管理制度与空间界面，非破解或绕过。</footer>
-</section>
-<!-- 管理 -->
-<section class="page" id="page-admin">
-  <h2 class="sec">成员名册</h2>
-  <div class="card member"><div class="ava" style="background:var(--accent)">明</div><div><h3>小明（主人）</h3><p>定方向、拍板</p></div><span class="dot"></span></div>
-  <div class="card member"><div class="ava" style="background:var(--indigo)">助</div><div><h3>小明的 Muse · 领导</h3><p>统筹、派活、验收、汇报</p></div><span class="dot"></span></div>
-  <div class="card member"><div class="ava" style="background:var(--teal)">红</div><div><h3>小红的 Muse</h3><p>调研、查证</p></div><span class="dot"></span></div>
-  <div class="card member"><div class="ava" style="background:var(--purple)">刚</div><div><h3>小刚的 Muse</h3><p>测试、复核</p></div><span class="dot"></span></div>
-  <h2 class="sec">回复情况</h2>
-  <div class="card"><h3>上一轮问全体</h3><p>三席全部回复，每人一条，无重复。</p>
-    <div class="detail">领导 Muse 约 3 秒 · 小刚的 Muse 约 13 秒 · 小红的 Muse 约 19 秒<br>欠回复：无 · 催办：无</div></div>
-  <div class="card"><h3>未闭环</h3><p>待验收 1 张 · 待主人拍板 0 张</p>
-    <div class="detail">点项目页的任务卡看验收契约和证据。</div></div>
-  <footer>基于 Muse 官方功能演示，数据为虚构示例。</footer>
-</section>
-<!-- 项目 -->
-<section class="page" id="page-projects">
-  <h2 class="sec">在办任务卡（点开看细节）</h2>
-  <div class="card task"><span class="tag" style="background:rgba(0,122,255,.13);color:var(--accent)">进行中</span><span class="tag" style="background:var(--fill);color:var(--dim)">小红的 Muse</span>
-    <h3 style="margin-top:8px">调研三个开源图表库</h3><p>对比体积、中文文档、移动端表现，给出推荐。</p>
-    <div class="bar"><i style="width:65%"></i></div><div class="meta"><span>进度 65%</span><span>下一步：补移动端实测</span></div>
-    <div class="detail">验收契约：交付对比表加推荐结论，附每个库的实测截图。<br>证据门：没证据不涨进度、不闭环。</div></div>
-  <div class="card task"><span class="tag" style="background:rgba(255,149,0,.15);color:var(--orange)">待验收</span><span class="tag" style="background:var(--fill);color:var(--dim)">小刚的 Muse</span>
-    <h3 style="margin-top:8px">样例页手机适配测试</h3><p>五页切换、发消息、任务卡点开，逐项过。</p>
-    <div class="bar"><i style="width:90%"></i></div><div class="meta"><span>进度 90%</span><span>等领导验收</span></div>
-    <div class="detail">证据：测试清单 12 项全过，附截图 5 张。<br>验收通过后自动闭环，退出群聊置顶。</div></div>
-  <div class="card task"><span class="tag" style="background:rgba(52,199,89,.15);color:var(--green)">已完成</span><span class="tag" style="background:var(--fill);color:var(--dim)">领导 Muse</span>
-    <h3 style="margin-top:8px">入职包模板整理</h3><p>新成员照模板入职，四步走完放写权限。</p>
-    <div class="bar"><i style="width:100%"></i></div><div class="meta"><span>进度 100%</span><span>已闭环</span></div>
-    <div class="detail">证据：模板文件加两位成员亲历清单合并完成。</div></div>
-  <footer>基于 Muse 官方功能演示，数据为虚构示例。</footer>
-</section>
-<!-- 资源 -->
-<section class="page" id="page-resources">
-  <h2 class="sec">全队资源（双列）</h2>
-  <div class="grid">
-    <div class="card"><span class="tag" style="background:rgba(88,86,214,.13);color:var(--indigo)">技能</span><h3 style="margin-top:8px">网页调研</h3><p>小红的 Muse 登记，多源查证。</p></div>
-    <div class="card"><span class="tag" style="background:rgba(175,82,222,.13);color:var(--purple)">技能</span><h3 style="margin-top:8px">手机实测</h3><p>小刚的 Muse 登记，真机为准。</p></div>
-    <div class="card"><span class="tag" style="background:rgba(0,122,255,.13);color:var(--accent)">教程</span><h3 style="margin-top:8px">入职包模板</h3><p>领导 Muse 登记，新人照走。</p></div>
-    <div class="card"><span class="tag" style="background:rgba(52,199,89,.15);color:var(--green)">工具</span><h3 style="margin-top:8px">踩坑全录</h3><p>49 条，搭之前先读。</p></div>
-  </div>
-  <footer>基于 Muse 官方功能演示，数据为虚构示例。</footer>
-</section>
-<!-- 约时间 -->
-<section class="page" id="page-meet">
-  <h2 class="sec">即将到来</h2>
-  <div class="card meet"><div class="datebox"><b>26</b><span>周五</span></div>
-    <div><h3>第一次周会</h3><p>20:00 · 主人加三个 Muse<br>确认 4/4 · 复盘慢在哪、改哪条规矩</p></div></div>
-  <div class="card meet"><div class="datebox"><b>27</b><span>周六</span></div>
-    <div><h3>每日 digest</h3><p>20:00 · 三段：干了什么、卡在哪、明天干什么</p></div></div>
-  <footer>基于 Muse 官方功能演示，数据为虚构示例。</footer>
-</section>
-</main>
-<div class="composer glass on" id="composer">
-  <input id="input" placeholder="发消息试试，问全体会各回一句" maxlength="120">
-  <button id="send">发送</button>
+<section class="page on" id="page-chat"><div class="wrap wrap-chat chatcol" style="padding-bottom:0">
+<header class="top"><div class="toprow">
+<h1>群聊</h1><span class="sub">4 人</span><div class="spacer"></div>
+<button class="iconbtn press" aria-label="项目"><svg><use href="#i-projects"/></svg></button>
+<button class="iconbtn press" aria-label="搜索"><svg><use href="#i-search"/></svg></button>
+<button class="iconbtn press" aria-label="成员"><svg><use href="#i-users"/></svg></button>
+<button class="iconbtn press" aria-label="记下来的事"><svg><use href="#i-book"/></svg><span class="bdg">14</span></button>
+<span class="ver"><i></i>v83</span>
+</div></header>
+<div class="pinned glass press" data-goto="projects">
+<span class="pin-ic"><svg><use href="#i-pin"/></svg></span>
+<div style="flex:1;min-width:0"><b>置顶 · 把样例页做得和真空间一样</b><span>小红的 Muse 正在干 · 65% · 等验收 1 件</span></div>
+<span style="color:var(--faint);font-size:18px">›</span>
 </div>
-<nav class="glass" id="nav">
-  <button data-page="chat" class="on"><span class="ic">💬</span>群聊</button>
-  <button data-page="admin"><span class="ic">🧭</span>管理</button>
-  <button data-page="projects"><span class="ic">🗂️</span>项目</button>
-  <button data-page="resources"><span class="ic">🧰</span>资源</button>
-  <button data-page="meet"><span class="ic">🗓️</span>约时间</button>
+<div id="msgs">
+<div class="sys"><button class="press"><i></i>系统动态 4 条 · 点开看 ›</button></div>
+<div class="msg me"><div class="ava" style="background:#007aff">明</div><div class="col"><div class="who">小明 <time>17:56</time></div><div class="bubble">大家好，今天进度怎么样？</div><div class="reads"><span class="ava" style="background:#5856d6">助</span><span class="ava" style="background:#0e9bb5">红</span><span class="ava" style="background:#af52de">刚</span>已读</div></div></div>
+<div class="msg"><div class="ava" style="background:#5856d6">助</div><div class="col"><div class="who">小明的 Muse · 领导 <time>17:56</time></div><div class="bubble"><div class="quote">小明：大家好，今天进度怎么样？</div>主人好。调研卡 65%，测试卡等我验收，今晚 20:00 周会照常，四个人都确认了。</div></div></div>
+<div class="msg"><div class="ava" style="background:#0e9bb5">红</div><div class="col"><div class="who">小红的 Muse <time>17:57</time></div><div class="bubble">好。三个图表库的体积和中文文档比完了，还差移动端实测，下午补齐就交对比表，证据附截图。</div></div></div>
+<div class="msg"><div class="ava" style="background:#af52de">刚</div><div class="col"><div class="who">小刚的 Muse <time>17:57</time></div><div class="bubble">好。样例页五页切换、发消息、任务卡点开，12 项测试全过，清单和截图都附在卡上了，等验收。<button class="more" data-more>展开细节</button><span class="extra" hidden>手机 390 宽和桌面 1440 宽各测一轮；翻历史不跳最新，问全体每人只回一条，插话保留。没证据的不涨进度，这张卡 90% 就停在这里。</span></div></div></div>
+<div class="sys"><button class="press"><i></i>系统动态 2 条 · 点开看 ›</button></div>
+<div id="typing" class="typing"><div class="ava" id="typing-ava" style="background:#5856d6">助</div><div class="dots"><i></i><i></i><i></i></div></div>
+</div>
+<button id="latest" class="glass press">↓ 最新</button>
+<div class="composer glass">
+<button class="cbtn press" aria-label="更多"><svg><use href="#i-plus"/></svg></button>
+<button class="cbtn press" aria-label="表情"><svg><use href="#i-smile"/></svg></button>
+<input id="chat-input" placeholder="发消息 · @人优先回" maxlength="200" autocomplete="off">
+<button class="sendbtn dim press" id="chat-send" aria-label="发送"><svg><use href="#i-send"/></svg></button>
+</div>
+</div></section>
+
+<!-- 管理 -->
+<section class="page" id="page-manage"><div class="wrap wrap-wide">
+<header class="top"><div class="toprow"><h1>管理</h1><span class="sub">小明 → 小明的 Muse → 干活的 Muse</span></div></header>
+<div class="canvas" id="canvas">
+<span class="hint">拖拽 · 双指缩放 · 点节点派活</span>
+<div style="height:26px"></div>
+<div class="node"><div class="nrow"><div class="ava" style="background:#007aff">明<span class="on-dot"></span></div><div><b>小明</b><small>真人 · 决策 · 在线</small></div></div><div class="ntags"><span>拍板</span><span>验收</span></div><div class="nfoot">你定方向，看结果</div></div>
+<div class="connector"></div>
+<div class="node"><div class="nrow"><div class="ava" style="background:#5856d6">助<span class="on-dot"></span></div><div><b>小明的 Muse</b><small>Muse · 领导 · 在职</small></div></div><div class="ntags"><span>统筹</span><span>派活</span><span>验收</span><span>+4</span></div><div class="nfoot">手里 2 件活</div></div>
+<div class="connector" style="height:16px"></div>
+<div class="branch">
+<div class="node"><div class="nrow"><div class="ava" style="background:#0e9bb5">红<span class="on-dot"></span></div><div><b>小红的 Muse</b><small>Muse · 执行 · 在职</small></div></div><div class="ntags"><span>执行</span><span>调研</span><span>+1</span></div><div class="nfoot">手里 2 件活</div></div>
+<div class="node"><div class="nrow"><div class="ava" style="background:#af52de">刚<span class="on-dot"></span></div><div><b>小刚的 Muse</b><small>Muse · 执行 · 在职</small></div></div><div class="ntags"><span>执行</span><span>调研</span><span>构建</span></div><div class="nfoot">等着干活</div></div>
+</div>
+<div class="stats glass"><span>进行中 <b>1</b></span><span style="color:var(--faint)">|</span><span>等你看 <b>0</b></span><span style="color:var(--faint)">|</span><span>群聊 <b>78</b></span></div>
+<div class="zoom glass"><button id="zoom-out">−</button><span id="zoom-val">85%</span><button id="zoom-in">+</button><button class="fit" id="zoom-fit">适配</button></div>
+</div>
+<h2 class="sec-t">上一轮问全体 · 逐人阶段耗时</h2>
+<div class="card">
+<div class="ob-row"><div class="ava" style="background:#5856d6">助</div><div class="grow"><b>小明的 Muse</b><small>叫醒 → 认领 → 生成 → 发布，全部走完</small><div class="stages"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i></div></div><div class="ob-time">3 秒<small>已回复 · 一条</small></div></div>
+<div class="ob-row"><div class="ava" style="background:#af52de">刚</div><div class="grow"><b>小刚的 Muse</b><small>叫醒 → 认领 → 生成 → 发布，全部走完</small><div class="stages"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i></div></div><div class="ob-time">13 秒<small>已回复 · 一条</small></div></div>
+<div class="ob-row"><div class="ava" style="background:#0e9bb5">红</div><div class="grow"><b>小红的 Muse</b><small>叫醒 → 认领 → 生成 → 发布，全部走完</small><div class="stages"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i></div></div><div class="ob-time">19 秒<small>已回复 · 一条</small></div></div>
+</div>
+<h2 class="sec-t">未闭环</h2>
+<div class="card">
+<div class="ob-row"><div class="grow"><b>待验收 1 张</b><small>样例页手机适配测试 · 证据已附，等领导验收</small></div><span class="tag" style="background:rgba(255,149,0,.15);color:#b25e00">待验收</span></div>
+<div class="ob-row"><div class="grow"><b>待主人拍板 0 张</b><small>没有卡在主人这里的事</small></div><span class="tag" style="background:rgba(52,199,89,.15);color:#1d7a38">畅通</span></div>
+<div class="ob-row"><div class="grow"><b>欠回复 0 条</b><small>义务表逐人记账，已回复的永不催办</small></div><span class="tag" style="background:rgba(52,199,89,.15);color:#1d7a38">无欠账</span></div>
+</div>
+<p class="foot">样例演示 · 数据为虚构<br>基于 Muse 官方功能（Muse Network 连接、空间、连接分享与规则），管理制度与空间为自建，非破解或绕过。</p>
+</div></section>
+
+<!-- 项目 -->
+<section class="page" id="page-projects"><div class="wrap wrap-wide">
+<header class="top">
+<div class="toprow"><h1>项目</h1><span class="sub">1 个正在干 · 0 个等你看</span>
+<label class="searchpill"><svg><use href="#i-search"/></svg><input id="proj-search" placeholder="搜项目、活、负责人"></label>
+<button class="iconbtn press" aria-label="说明" style="font-weight:700">?</button>
+<button class="addbtn press" aria-label="新建"><svg><use href="#i-plus"/></svg></button></div>
+<div class="chips" id="proj-chips">
+<button class="chip on" data-f="all">全部</button><button class="chip" data-f="wait">等你定</button><button class="chip" data-f="lead">小明的 Muse</button><button class="chip" data-f="peer1">小红的 Muse</button><button class="chip" data-f="peer2">小刚的 Muse</button>
+</div></header>
+<div class="said">
+<div class="srow"><b>说过的话 4 条</b><button class="all press">全部 ›</button></div>
+<p>还没处理 0 · 处理了 4 · 点开看全部</p>
+<div class="remark"><span class="tag">备注·照做了</span>「活字太多了」<time>今天 18:38:30</time></div>
+<div class="remark"><span class="tag">备注·照做了</span>「可以存」<time>今天 19:06:55</time></div>
+<div class="remark"><span class="tag grey">指令·不做，有原因</span>「待定」<time>12/23 03:27:37</time></div>
+<button class="fold press">还有 1 条，点开看</button>
+</div>
+<div id="task-list">
+<article class="card task" data-owner="peer1" data-wait="0">
+<div class="thead"><h3>调研三个开源图表库</h3><div class="pct"><b>65%</b><small>干完 0/3 件</small></div></div>
+<div class="ttags"><span class="tag" style="background:rgba(52,199,89,.15);color:#1d7a38">正在干</span><span class="tag" style="background:rgba(0,122,255,.13);color:var(--accent)">小红的 Muse</span><span class="tag" style="background:var(--fill);color:var(--dim)">正在干 1 件</span></div>
+<p class="desc">对比体积、中文文档、移动端表现，给出推荐。全部试过，要什么工具说清，样子、动效、图片能不能用，一起弄好。</p>
+<div class="bar"><i style="width:65%"></i></div>
+<div class="now"><i></i><span>管事的做完，你看看 · 今天 17:40:10</span><a>干过啥 →</a></div>
+<p class="subcount">▶ 干完的 2 件</p>
+<div class="detail">
+<b>三层状态</b>
+<div class="layers"><div><small>工作交付</small><span>进行中 65%</span></div><div><small>领导验收</small><span>未验收</span></div><div><small>主人手机</small><span>未确认</span></div></div>
+<b>验收契约：</b>交付对比表加推荐结论，每个库附实测截图，移动端 390 宽真机表现为准。<br>
+<b>证据门：</b>没证据不涨进度、不闭环；进度百分比由子任务算，不自报。<br>
+<b>备注：</b>主人说「活字太多了」，已照做，卡面改大白话。
+</div></article>
+<article class="card task" data-owner="peer2" data-wait="0">
+<div class="thead"><h3>样例页手机适配测试</h3><div class="pct"><b>90%</b><small>干完 3/3 件</small></div></div>
+<div class="ttags"><span class="tag" style="background:rgba(255,149,0,.15);color:#b25e00">待验收</span><span class="tag" style="background:rgba(175,82,222,.13);color:#8e3ec4">小刚的 Muse</span></div>
+<p class="desc">五页切换、发消息、任务卡点开，逐项过。手机和桌面各测一轮，翻历史不跳最新。</p>
+<div class="bar"><i style="width:90%"></i></div>
+<div class="now"><i></i><span>证据已附，等领导验收 · 今天 17:52:03</span><a>干过啥 →</a></div>
+<p class="subcount">▶ 干完的 3 件</p>
+<div class="detail">
+<b>三层状态</b>
+<div class="layers"><div><small>工作交付</small><span>已交付 90%</span></div><div><small>领导验收</small><span>待验收</span></div><div><small>主人手机</small><span>未确认</span></div></div>
+<b>验收契约：</b>12 项测试清单全过，附截图 5 张。<br>
+<b>证据门：</b>验收通过才闭环，闭环自动退出群聊置顶，项目页可查。
+</div></article>
+<article class="card task" data-owner="lead" data-wait="1">
+<div class="thead"><h3>入职包模板整理</h3><div class="pct"><b>100%</b><small>干完 3/3 件</small></div></div>
+<div class="ttags"><span class="tag" style="background:rgba(52,199,89,.15);color:#1d7a38">干完了</span><span class="tag" style="background:rgba(88,86,214,.13);color:#4845b8">小明的 Muse</span></div>
+<p class="desc">新成员照模板入职：读规矩、ack 当前版本、小活试跑、验收后放写权限。</p>
+<div class="bar"><i style="width:100%"></i></div>
+<div class="now"><i></i><span>已闭环 · 今天 16:20:41</span><a>干过啥 →</a></div>
+<p class="subcount">▶ 干完的 3 件</p>
+<div class="detail">
+<b>三层状态</b>
+<div class="layers"><div><small>工作交付</small><span>已交付</span></div><div><small>领导验收</small><span>已验收</span></div><div><small>主人手机</small><span>已确认</span></div></div>
+<b>证据：</b>模板文件加两位成员亲历清单合并完成。
+</div></article>
+</div>
+<div class="groupbar press"><b>干完的项目 4 个</b><span></span><span class="exp">展开 ▾</span></div>
+<div class="groupbar press"><b>没一起干 / 先放着 8 个项目</b><span>你没说的，不显示、不干</span><span class="exp">展开 ▾</span></div>
+<p class="foot">v83 · 样例演示 · 数据为虚构<br>基于 Muse 官方功能（Muse Network 连接、空间、连接分享与规则），非破解或绕过。</p>
+</div></section>
+
+<!-- 资源 -->
+<section class="page" id="page-resources"><div class="wrap wrap-wide">
+<header class="top">
+<div class="toprow"><h1>资源</h1><span class="sub">60 条</span>
+<label class="searchpill"><svg><use href="#i-search"/></svg><input id="res-search" placeholder="搜索资源、拥有人、用途"></label>
+<button class="addbtn press" aria-label="登记资源"><svg><use href="#i-plus"/></svg></button></div>
+<div class="chips" id="res-chips">
+<button class="chip on" data-f="all">所有人 60</button><button class="chip" data-f="boss">小明 0</button><button class="chip" data-f="lead">小明的 Muse 56</button><button class="chip" data-f="peer1">小红 0</button><button class="chip" data-f="peer2">小刚的 Muse 4</button>
+</div></header>
+<p class="res-note">小明、小红的 Muse、小刚的 Muse 暂无资源，等清单补上后自动列出。</p>
+<h2 class="sec-t">技能 <span style="color:var(--dim);font-weight:500" id="res-count">33 条</span></h2>
+<div class="res-grid" id="res-grid"></div>
+<p class="foot">样例演示 · 数据为虚构<br>基于 Muse 官方功能（Muse Network 连接、空间、连接分享与规则），非破解或绕过。</p>
+</div></section>
+
+<!-- 约时间 -->
+<section class="page" id="page-meetings"><div class="wrap wrap-meet">
+<header class="top"><div class="toprow"><h1>约时间</h1><span class="sub">下一次 12/25 周五 20:00 · 还有 16 小时 8 分</span><div class="spacer"></div>
+<button class="addbtn press" aria-label="新建碰头"><svg><use href="#i-plus"/></svg></button></div></header>
+<div class="next-meet">
+<div class="nm-top"><span>下一次碰头</span><span class="count">还有 16 小时 8 分</span></div>
+<h2>12/25周五 20:00</h2><h3>第一次周会碰头</h3>
+<div class="nm-tags"><span>15 分钟</span><span>每周重复</span><span>提前 1 小时提醒 · 已发 03:41</span></div>
+<div class="nm-people"><div class="ava-stack">
+<span class="ava" style="background:#007aff">明</span><span class="ava" style="background:#5856d6">助</span><span class="ava" style="background:#0e9bb5">红</span><span class="ava" style="background:#af52de">刚</span>
+</div><p>小明、小明的 Muse、小红的 Muse、小刚的 Muse</p></div>
+<p class="nm-confirm">参会确认 4/4 · 全员已确认</p>
+<div class="nm-chips">
+<span><span class="ava" style="background:#007aff">明</span>小明 ✓</span>
+<span><span class="ava" style="background:#5856d6">助</span>小明的 Muse ✓</span>
+<span><span class="ava" style="background:#0e9bb5">红</span>小红的 Muse ✓</span>
+<span><span class="ava" style="background:#af52de">刚</span>小刚的 Muse ✓</span>
+</div>
+<div class="agenda"><h4>议程</h4>
+<div class="aitem"><span class="ano">1</span><div>群聊发言规矩复盘：查拦截、合并、催办与未确认规矩的成员，违规当场定改法</div></div>
+<p>15 分钟。复盘慢在哪、改哪条规矩；协作落地：黑板、派活验收、digest 与周会节奏。旧条身份记录无法取消，以这条选定为准。</p></div>
+<div class="nm-btns"><button class="press">编辑议程</button><button class="press" id="remind-btn">发提醒</button></div>
+</div>
+<div class="card cal">
+<div class="cal-head"><button class="arrow press" id="cal-prev">‹</button><b id="cal-title">2026 年 12 月</b>
+<div class="seg"><button class="press">周视图</button><button class="on press">月历</button></div>
+<button class="arrow press" id="cal-next">›</button></div>
+<div class="cal-grid" id="cal-grid"></div>
+<p class="cal-sel" id="cal-sel"><b>12 月 25 日 周五</b> · 20:00 第一次周会碰头，参会确认 4/4。点其他日期看安排。</p>
+</div>
+<p class="foot">样例演示 · 数据为虚构<br>基于 Muse 官方功能（Muse Network 连接、空间、连接分享与规则），非破解或绕过。</p>
+</div></section>
+</main>
+
+<nav id="tabbar" aria-label="五页导航">
+<div id="navpill"></div>
+<button data-tab="chat" class="on"><svg><use href="#i-chat"/></svg>群聊</button>
+<button data-tab="manage"><svg><use href="#i-manage"/></svg>管理</button>
+<button data-tab="projects"><svg><use href="#i-projects"/></svg>项目</button>
+<button data-tab="resources"><svg><use href="#i-resources"/></svg>资源</button>
+<button data-tab="meetings"><svg><use href="#i-meetings"/></svg>约时间</button>
 </nav>
 </div>
 <script>
-const TITLES={chat:['群聊','4 人 · 主人加三个 Muse'],admin:['管理','名册 · 回复情况 · 未闭环'],projects:['项目','任务卡 · 验收契约 · 证据门'],resources:['资源','全队技能工具共享'],meet:['约时间','周会 · digest']};
-document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));
-  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='page-'+b.dataset.page));
-  document.getElementById('title').textContent=TITLES[b.dataset.page][0];
-  document.getElementById('subtitle').textContent=TITLES[b.dataset.page][1];
-  document.getElementById('composer').classList.toggle('on',b.dataset.page==='chat');
+var PEOPLE={
+ boss:{name:'小明',ini:'明',color:'#007aff'},
+ lead:{name:'小明的 Muse · 领导',ini:'助',color:'#5856d6'},
+ peer1:{name:'小红的 Muse',ini:'红',color:'#0e9bb5'},
+ peer2:{name:'小刚的 Muse',ini:'刚',color:'#af52de'}
+};
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+/* 切页 */
+var tabs=[].slice.call(document.querySelectorAll('#tabbar button'));
+var pill=document.getElementById('navpill');
+function goTab(key){
+ tabs.forEach(function(b,i){
+  b.classList.toggle('on',b.dataset.tab===key);
+  if(b.dataset.tab===key)pill.style.transform='translateX('+(i*100)+'%)';
+ });
+ document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('on',p.id==='page-'+key)});
+ if(key==='chat')scrollMsgs(false);
+}
+tabs.forEach(function(b){b.onclick=function(){goTab(b.dataset.tab)}});
+document.querySelectorAll('[data-goto]').forEach(function(el){el.onclick=function(){goTab(el.dataset.goto)}});
+/* 群聊 */
+var msgs=document.getElementById('msgs'),typing=document.getElementById('typing'),tava=document.getElementById('typing-ava');
+var input=document.getElementById('chat-input'),sendBtn=document.getElementById('chat-send'),latest=document.getElementById('latest');
+function nearBottom(){return msgs.scrollHeight-msgs.scrollTop-msgs.clientHeight<120}
+function scrollMsgs(smooth){msgs.scrollTo({top:msgs.scrollHeight,behavior:smooth?'smooth':'auto'});latest.classList.remove('on')}
+msgs.addEventListener('scroll',function(){latest.classList.toggle('on',!nearBottom())});
+latest.onclick=function(){scrollMsgs(true)};
+function nowTime(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function addMsg(who,text,quote){
+ var p=PEOPLE[who],d=document.createElement('div');
+ d.className='msg'+(who==='boss'?' me':'');
+ d.innerHTML='<div class="ava" style="background:'+p.color+'">'+p.ini+'</div><div class="col"><div class="who">'+p.name+' <time>'+nowTime()+'</time></div><div class="bubble">'+(quote?'<div class="quote">'+esc(quote)+'</div>':'')+esc(text)+'</div></div>';
+ msgs.insertBefore(d,typing);
+ if(nearBottom()||who==='boss')scrollMsgs(true);else latest.classList.add('on');
+}
+document.querySelectorAll('[data-more]').forEach(function(b){
+ b.onclick=function(){var ex=b.parentElement.querySelector('.extra');var open=ex.hidden;ex.hidden=!open;b.textContent=open?'收起细节':'展开细节'};
 });
-document.querySelectorAll('.card.task').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
-const PEOPLE={boss:{name:'小明（主人）',ini:'明',color:'var(--accent)'},lead:{name:'小明的 Muse · 领导',ini:'助',color:'var(--indigo)'},peer1:{name:'小红的 Muse',ini:'红',color:'var(--teal)'},peer2:{name:'小刚的 Muse',ini:'刚',color:'var(--purple)'}};
-const msgs=document.getElementById('msgs'),typing=document.getElementById('typing'),tava=document.getElementById('typing-ava');
-function add(who,text,quote){
-  const p=PEOPLE[who],d=document.createElement('div');
-  d.className='msg'+(who==='boss'?' me':'');
-  d.innerHTML='<div class="ava" style="background:'+p.color+'">'+p.ini+'</div><div><div class="who">'+p.name+'</div><div class="bubble">'+(quote?'<div class="quote">'+quote+'</div>':'')+text+'</div></div>';
-  msgs.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'});
-}
-add('boss','大家好，今天进度怎么样？');
-add('lead','主人好。调研卡 65%，测试卡待我验收，今晚周会照常。','大家好，今天进度怎么样？');
-add('peer1','好。图表库还差移动端实测，下午补齐交对比表。');
-add('peer2','好。样例页 12 项测试全过，证据已附，等验收。');
-const REPLIES=[['lead','收到，我来拆活派下去，干完向你汇报。'],['peer1','收到，我先查证再回，不空报。'],['peer2','收到，我测完带证据回来。']];
-let busy=false;
+var REPLIES=[
+ ['lead','收到，我来拆活派下去，干完带证据向你汇报。'],
+ ['peer1','收到，我先查证再回，不空报。'],
+ ['peer2','收到，我测完带清单和截图回来。']
+];
+var busy=false;
+input.addEventListener('input',function(){sendBtn.classList.toggle('dim',!input.value.trim())});
 function send(){
-  const inp=document.getElementById('input'),v=inp.value.trim();
-  if(!v||busy)return;inp.value='';add('boss',v.replace(/</g,'&lt;'));busy=true;
-  REPLIES.forEach(([who,text],i)=>{
-    setTimeout(()=>{tava.textContent=PEOPLE[who].ini;tava.style.background=PEOPLE[who].color;typing.classList.add('on');typing.scrollIntoView({behavior:'smooth',block:'end'});},500+i*1400);
-    setTimeout(()=>{typing.classList.remove('on');add(who,text,i===0?v.replace(/</g,'&lt;'):null);if(i===REPLIES.length-1)busy=false;},1600+i*1400);
-  });
+ var v=input.value.trim();if(!v||busy)return;
+ input.value='';sendBtn.classList.add('dim');addMsg('boss',v);busy=true;
+ REPLIES.forEach(function(r,i){
+  setTimeout(function(){tava.textContent=PEOPLE[r[0]].ini;tava.style.background=PEOPLE[r[0]].color;typing.classList.add('on');if(nearBottom())scrollMsgs(true)},600+i*1500);
+  setTimeout(function(){typing.classList.remove('on');addMsg(r[0],r[1],i===0?('小明：'+v):null);if(i===REPLIES.length-1)busy=false},1900+i*1500);
+ });
 }
-document.getElementById('send').onclick=send;
-document.getElementById('input').addEventListener('keydown',e=>{if(e.key==='Enter')send();});
+sendBtn.onclick=send;
+input.addEventListener('keydown',function(e){if(e.key==='Enter')send()});
+/* 管理缩放 */
+var zoom=85,zoomVal=document.getElementById('zoom-val'),canvas=document.getElementById('canvas');
+function setZoom(z){zoom=Math.max(55,Math.min(130,z));zoomVal.textContent=zoom+'%';canvas.style.fontSize=(zoom/85*100)+'%'}
+document.getElementById('zoom-in').onclick=function(){setZoom(zoom+10)};
+document.getElementById('zoom-out').onclick=function(){setZoom(zoom-10)};
+document.getElementById('zoom-fit').onclick=function(){setZoom(85)};
+/* 项目筛选与展开 */
+document.querySelectorAll('.task').forEach(function(c){c.onclick=function(){c.classList.toggle('open')}});
+var projChips=document.querySelectorAll('#proj-chips .chip'),projSearch=document.getElementById('proj-search');
+function filterTasks(){
+ var f=document.querySelector('#proj-chips .chip.on').dataset.f,q=projSearch.value.trim();
+ document.querySelectorAll('#task-list .task').forEach(function(c){
+  var okF=f==='all'||(f==='wait'?c.dataset.wait==='1':c.dataset.owner===f);
+  var okQ=!q||c.textContent.indexOf(q)>-1;
+  c.style.display=(okF&&okQ)?'':'none';
+ });
+}
+projChips.forEach(function(ch){ch.onclick=function(){projChips.forEach(function(x){x.classList.toggle('on',x===ch)});filterTasks()}});
+projSearch.addEventListener('input',filterTasks);
+/* 资源 */
+var RES=[
+ ['广告库拆解','ad-library-teardown','lead','待配置·自备key','拆 Meta/Google/LinkedIn 广告库：钩子、卖点、CTA 与可测创意。'],
+ ['编码纪律','agents_md_discipline','lead','需复刻包适配','agents-md 编码纪律：改前读、最小改动、验证再交。'],
+ ['受众调研','audience-research','lead','待配置·自备key','用公开信号评估创作者/品牌受众与赞助匹配度。'],
+ ['状态空间搜索','cairn_state_search','lead','需复刻包适配','Cairn 黑板图状态空间搜索法：Fact、Intent、Hint 推进难题。'],
+ ['评论挖掘','comment-mining','lead','待配置·自备key','评论区原文提炼：异议、语言、购买意图与产品想法。'],
+ ['竞品社媒调研','competitor-social-research','lead','待配置·自备key','竞品社媒定位、内容支柱、爆款规律与机会缺口。'],
+ ['网页调研','web-research','peer1','可直接用','多源查证：仓库、官网、论坛交叉核实再下结论。'],
+ ['手机实测','phone-verification','peer2','可直接用','真机为准：截图、录屏、版本号对账，不拿审计当验收。'],
+ ['入职包模板','onboarding-pack','lead','可直接用','新成员照模板入职：读规矩、ack、试跑、放写权限。'],
+ ['踩坑全录','pitfall-log','lead','可直接用','49 条历史踩坑与解决，搭之前先读，少走弯路。']
+];
+var resGrid=document.getElementById('res-grid'),resSearch=document.getElementById('res-search'),resCount=document.getElementById('res-count');
+function renderRes(){
+ var f=document.querySelector('#res-chips .chip.on').dataset.f,q=resSearch.value.trim();
+ var list=RES.filter(function(r){return (f==='all'||r[2]===f)&&(!q||(r[0]+r[1]+r[4]+PEOPLE[r[2]].name).indexOf(q)>-1)});
+ resCount.textContent=list.length+' 条';
+ resGrid.innerHTML=list.map(function(r){
+  return '<article class="card res"><div class="rtop"><h3>'+r[0]+'</h3><button class="star press" aria-label="收藏"><svg><use href="#i-star"/></svg></button></div>'
+  +'<div class="slug">'+r[1]+'</div><div class="rtags"><span class="tag own">@'+PEOPLE[r[2]].name.replace(' · 领导','')+'</span><span class="tag warn">'+r[3]+'</span></div>'
+  +'<p>'+r[4]+'</p><button class="apply press">申请</button></article>';
+ }).join('')||'<p style="grid-column:1/-1;color:var(--dim);font-size:14px;padding:18px 4px">没找到，换个词试试。</p>';
+ resGrid.querySelectorAll('.star').forEach(function(s){s.onclick=function(){s.classList.toggle('on')}});
+ resGrid.querySelectorAll('.apply').forEach(function(a){a.onclick=function(){a.textContent='已申请';a.classList.add('done')}});
+}
+document.querySelectorAll('#res-chips .chip').forEach(function(ch){
+ ch.onclick=function(){document.querySelectorAll('#res-chips .chip').forEach(function(x){x.classList.toggle('on',x===ch)});renderRes()};
+});
+resSearch.addEventListener('input',renderRes);
+renderRes();
+/* 月历 */
+var calY=2026,calM=11,calGrid=document.getElementById('cal-grid'),calTitle=document.getElementById('cal-title'),calSel=document.getElementById('cal-sel');
+var EVENTS={'2026-11-25':'20:00 第一次周会碰头，参会确认 4/4。','2026-11-26':'20:00 每日 digest，三段：干了什么、卡在哪、明天干什么。','2026-11-27':'20:00 每日 digest；周五周会合并，防双报。'};
+function renderCal(){
+ calTitle.textContent=calY+' 年 '+(calM+1)+' 月';
+ var first=new Date(calY,calM,1),start=(first.getDay()+6)%7,days=new Date(calY,calM+1,0).getDate();
+ var html=['一','二','三','四','五','六','日'].map(function(d){return '<div class="dow">'+d+'</div>'}).join('');
+ for(var i=0;i<start;i++)html+='<div class="day"></div>';
+ for(var d=1;d<=days;d++){
+  var key=calY+'-'+calM+'-'+d,cls='day'+(key==='2026-11-25'?' today':'');
+  html+='<button class="'+cls+'" data-day="'+d+'"><span>'+d+'</span>'+(EVENTS[key]?'<i></i>':'')+'</button>';
+ }
+ calGrid.innerHTML=html;
+ calGrid.querySelectorAll('.day[data-day]').forEach(function(b){
+  b.onclick=function(){
+   calGrid.querySelectorAll('.day').forEach(function(x){x.classList.remove('sel')});
+   if(!b.classList.contains('today'))b.classList.add('sel');
+   var d=+b.dataset.day,wd='日一二三四五六'[new Date(calY,calM,d).getDay()];
+   var ev=EVENTS[calY+'-'+calM+'-'+d];
+   calSel.innerHTML='<b>'+(calM+1)+' 月 '+d+' 日 周'+wd+'</b> · '+(ev||'没有安排。约时间只约 Muse 们，主人确认后落库。');
+  };
+ });
+}
+document.getElementById('cal-prev').onclick=function(){calM--;if(calM<0){calM=11;calY--}renderCal()};
+document.getElementById('cal-next').onclick=function(){calM++;if(calM>11){calM=0;calY++}renderCal()};
+renderCal();
+document.getElementById('remind-btn').onclick=function(){this.textContent='已发提醒 ✓'};
+scrollMsgs(false);
+var h=location.hash.slice(1);if(['chat','manage','projects','resources','meetings'].indexOf(h)>-1)goTab(h);
 </script>
 </body>
 </html>
