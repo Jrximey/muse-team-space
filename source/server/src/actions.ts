@@ -4621,6 +4621,8 @@ function isPresenceReply(body: string): boolean {
 // Devin(memberKey=devin)本人不在群里、无正式通道连接,由小助手
 // 转述。只@Devin 的消息主答身份只能是 Devin;问全体必回名单含
 // Devin,小助手同一回合顺手以 Devin 身份补一句,不等轮询桥。
+// 可选虚拟成员示例：外部工具以虚拟成员身份代述的通道，默认停用、不建必回义务。
+// 不需要可整段删除相关逻辑；保留时把 key 改成你自己的外部工具名。
 const VIRTUAL_MEMBER_KEY = "devin";
 const VIRTUAL_RELAY_KEY = "lead";
 // 只@Devin:mentions 里被喊到的 Muse 只有 Devin(@主人真人不算

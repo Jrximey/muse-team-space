@@ -89,7 +89,7 @@ flowchart TD
 1. 先打开在线样例看五页长什么样、怎么点：https://jrximey.github.io/muse-team-space/
 2. 读 docs/00-先读我.md，按六步最小路径搭：骨架、义务去重、认领租约、成员入职、任务卡证据门、节奏。
 3. 照 docs/03-配置与入职说明.md 建空间、接连接、配名册；新成员入职直接发 docs/06-入职包模板.md。
-4. 源码在 source/（脱敏版，示例种子），全量逐文件版在 docs/01-全量源码.md。平台 SDK 依赖在 package.json 里是 vendor 占位，换成你环境里的等价包。
+4. 源码在 source/（脱敏版，示例种子），全量逐文件版在 docs/01-全量源码.md。TanStack Virtual 已写公开版版本号（3.15.4）可直接装；平台 SDK（@hatch/space-sdk）是 Muse 空间构建环境自带的，在你自己的 Muse 里建空间时自动可用，package.json 里保留 vendor 占位只是标明它不从公开源装。脱离 Muse 环境跑，需要自己补一个等价包实现它用到的导出（defineAction、createActionClient、useSpaceViewer、spaceQueryClient、fileToBase64、actionFields）。
 
 ## 文档索引
 
