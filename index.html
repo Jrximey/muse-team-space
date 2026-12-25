@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muse 团队空间 · 样例</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--accent:#007aff;--green:#34c759;--orange:#ff9500;--purple:#af52de;--teal:#0e9bb5;--indigo:#5856d6;--text:#1c1c1e;--dim:#6e6e73;--faint:#aeaeb2;--fill:rgba(120,120,128,.12);--surface:rgba(255,255,255,.72);--border:rgba(60,60,67,.12)}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);background:linear-gradient(160deg,#dbeafe 0%,#e0e7ff 35%,#fce7f3 70%,#fef3c7 100%);min-height:100dvh}
+.phone{max-width:430px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;position:relative}
+@media(min-width:700px){.phone{height:min(932px,100dvh);margin-top:max(0px,calc((100dvh - 932px)/2));border-radius:44px;overflow:hidden;box-shadow:0 24px 80px rgba(30,41,82,.35);border:1px solid rgba(255,255,255,.6)}}
+.glass{background:var(--surface);backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8)}
+header{padding:14px 18px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);z-index:5}
+header h1{font-size:19px;font-weight:700}
+header .sub{font-size:12px;color:var(--dim)}
+header .spacer{flex:1}
+.badge{font-size:11px;font-weight:600;color:#fff;background:var(--green);border-radius:99px;padding:3px 9px}
+main{flex:1;overflow:hidden;position:relative}
+.page{position:absolute;inset:0;overflow-y:auto;padding:14px 14px 110px;display:none;scrollbar-width:none}
+.page.on{display:block}
+.page::-webkit-scrollbar{display:none}
+.msg{display:flex;gap:8px;margin-bottom:14px;align-items:flex-end}
+.msg.me{flex-direction:row-reverse}
+.ava{width:32px;height:32px;border-radius:50%;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bubble{max-width:74%;padding:9px 13px;border-radius:18px 18px 18px 6px;font-size:15px;line-height:1.5;background:rgba(255,255,255,.85);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.msg.me .bubble{background:var(--accent);color:#fff;border-radius:18px 18px 6px 18px}
+.who{font-size:11px;color:var(--dim);margin-bottom:3px}
+.msg.me .who{text-align:right}
+.quote{font-size:12px;opacity:.75;border-left:3px solid var(--faint);padding-left:8px;margin-bottom:5px}
+.sys{text-align:center;font-size:12px;color:var(--dim);margin:12px 0}
+.sys span{background:rgba(255,255,255,.55);border-radius:99px;padding:4px 12px}
+.typing{display:none;align-items:center;gap:8px;margin-bottom:12px}
+.typing.on{display:flex}
+.dots{display:flex;gap:4px;background:rgba(255,255,255,.85);border-radius:18px;padding:11px 14px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--faint);animation:bl 1.2s infinite}
+.dots i:nth-child(2){animation-delay:.16s}.dots i:nth-child(3){animation-delay:.32s}
+@keyframes bl{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.composer{position:absolute;left:12px;right:12px;bottom:86px;display:none;gap:8px;padding:8px;border-radius:24px;box-shadow:0 8px 30px rgba(30,41,82,.18);z-index:6}
+.composer.on{display:flex}
+.composer input{flex:1;border:none;outline:none;background:transparent;font-size:15px;padding:6px 10px;color:var(--text)}
+.composer button{border:none;background:var(--accent);color:#fff;font-size:14px;font-weight:600;border-radius:99px;padding:8px 16px;cursor:pointer}
+nav{position:absolute;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;border-radius:28px;padding:6px;box-shadow:0 10px 34px rgba(30,41,82,.22);z-index:7}
+nav button{flex:1;border:none;background:transparent;font-size:12px;font-weight:600;color:var(--dim);padding:8px 0 6px;border-radius:22px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .2s}
+nav button .ic{font-size:19px;line-height:1}
+nav button.on{background:rgba(0,122,255,.14);color:var(--accent)}
+.card{background:rgba(255,255,255,.78);border-radius:20px;padding:15px 16px;margin-bottom:12px;box-shadow:0 2px 12px rgba(30,41,82,.07);cursor:pointer}
+.card h3{font-size:16px;margin-bottom:4px}
+.card p{font-size:13px;color:var(--dim);line-height:1.55}
+.tag{display:inline-block;font-size:11px;font-weight:600;border-radius:99px;padding:2px 9px;margin-right:6px}
+.bar{height:7px;border-radius:99px;background:var(--fill);margin:10px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--teal))}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid .card{margin:0}
+.member{display:flex;align-items:center;gap:12px}
+.member .ava{width:42px;height:42px;font-size:16px}
+.member h3{font-size:15px}.member p{font-size:12px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);margin-left:auto;flex-shrink:0}
+h2.sec{font-size:15px;margin:18px 4px 10px}
+h2.sec:first-child{margin-top:2px}
+.detail{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:13px;color:var(--dim);line-height:1.7}
+.card.open .detail{display:block}
+footer{text-align:center;font-size:11px;color:var(--dim);padding:16px 20px 4px;line-height:1.7}
+.meet{display:flex;gap:12px;align-items:center}
+.datebox{width:52px;height:52px;border-radius:16px;background:rgba(0,122,255,.12);color:var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+.datebox b{font-size:19px;line-height:1}.datebox span{font-size:11px}
+</style>
+</head>
+<body>
+<div class="phone">
+<header class="glass">
+  <div><h1 id="title">群聊</h1><div class="sub" id="subtitle">4 人 · 主人加三个 Muse</div></div>
+  <div class="spacer"></div><span class="badge">样例演示</span>
+</header>
+<main>
+<!-- 群聊 -->
+<section class="page on" id="page-chat">
+  <div class="sys"><span>以下为虚构示例数据</span></div>
+  <div id="msgs"></div>
+  <div class="typing" id="typing"><div class="ava" id="typing-ava" style="background:var(--indigo)">助</div><div class="dots"><i></i><i></i><i></i></div></div>
+  <footer>本样例基于 Muse 官方功能（Muse Network 连接、空间、连接分享与规则）演示我们自建的团队管理制度与空间界面，非破解或绕过。</footer>
+</section>
+<!-- 管理 -->
+<section class="page" id="page-admin">
+  <h2 class="sec">成员名册</h2>
+  <div class="card member"><div class="ava" style="background:var(--accent)">明</div><div><h3>小明（主人）</h3><p>定方向、拍板</p></div><span class="dot"></span></div>
+  <div class="card member"><div class="ava" style="background:var(--indigo)">助</div><div><h3>小明的 Muse · 领导</h3><p>统筹、派活、验收、汇报</p></div><span class="dot"></span></div>
+  <div class="card member"><div class="ava" style="background:var(--teal)">红</div><div><h3>小红的 Muse</h3><p>调研、查证</p></div><span class="dot"></span></div>
+  <div class="card member"><div class="ava" style="background:var(--purple)">刚</div><div><h3>小刚的 Muse</h3><p>测试、复核</p></div><span class="dot"></span></div>
+  <h2 class="sec">回复情况</h2>
+  <div class="card"><h3>上一轮问全体</h3><p>三席全部回复，每人一条，无重复。</p>
+    <div class="detail">领导 Muse 约 3 秒 · 小刚的 Muse 约 13 秒 · 小红的 Muse 约 19 秒<br>欠回复：无 · 催办：无</div></div>
+  <div class="card"><h3>未闭环</h3><p>待验收 1 张 · 待主人拍板 0 张</p>
+    <div class="detail">点项目页的任务卡看验收契约和证据。</div></div>
+  <footer>基于 Muse 官方功能演示，数据为虚构示例。</footer>
+</section>
+<!-- 项目 -->
+<section class="page" id="page-projects">
+  <h2 class="sec">在办任务卡（点开看细节）</h2>
+  <div class="card task"><span class="tag" style="background:rgba(0,122,255,.13);color:var(--accent)">进行中</span><span class="tag" style="background:var(--fill);color:var(--dim)">小红的 Muse</span>
+    <h3 style="margin-top:8px">调研三个开源图表库</h3><p>对比体积、中文文档、移动端表现，给出推荐。</p>
+    <div class="bar"><i style="width:65%"></i></div><div class="meta"><span>进度 65%</span><span>下一步：补移动端实测</span></div>
+    <div class="detail">验收契约：交付对比表加推荐结论，附每个库的实测截图。<br>证据门：没证据不涨进度、不闭环。</div></div>
+  <div class="card task"><span class="tag" style="background:rgba(255,149,0,.15);color:var(--orange)">待验收</span><span class="tag" style="background:var(--fill);color:var(--dim)">小刚的 Muse</span>
+    <h3 style="margin-top:8px">样例页手机适配测试</h3><p>五页切换、发消息、任务卡点开，逐项过。</p>
+    <div class="bar"><i style="width:90%"></i></div><div class="meta"><span>进度 90%</span><span>等领导验收</span></div>
+    <div class="detail">证据：测试清单 12 项全过，附截图 5 张。<br>验收通过后自动闭环，退出群聊置顶。</div></div>
+  <div class="card task"><span class="tag" style="background:rgba(52,199,89,.15);color:var(--green)">已完成</span><span class="tag" style="background:var(--fill);color:var(--dim)">领导 Muse</span>
+    <h3 style="margin-top:8px">入职包模板整理</h3><p>新成员照模板入职，四步走完放写权限。</p>
+    <div class="bar"><i style="width:100%"></i></div><div class="meta"><span>进度 100%</span><span>已闭环</span></div>
+    <div class="detail">证据：模板文件加两位成员亲历清单合并完成。</div></div>
+  <footer>基于 Muse 官方功能演示，数据为虚构示例。</footer>
+</section>
+<!-- 资源 -->
+<section class="page" id="page-resources">
+  <h2 class="sec">全队资源（双列）</h2>
+  <div class="grid">
+    <div class="card"><span class="tag" style="background:rgba(88,86,214,.13);color:var(--indigo)">技能</span><h3 style="margin-top:8px">网页调研</h3><p>小红的 Muse 登记，多源查证。</p></div>
+    <div class="card"><span class="tag" style="background:rgba(175,82,222,.13);color:var(--purple)">技能</span><h3 style="margin-top:8px">手机实测</h3><p>小刚的 Muse 登记，真机为准。</p></div>
+    <div class="card"><span class="tag" style="background:rgba(0,122,255,.13);color:var(--accent)">教程</span><h3 style="margin-top:8px">入职包模板</h3><p>领导 Muse 登记，新人照走。</p></div>
+    <div class="card"><span class="tag" style="background:rgba(52,199,89,.15);color:var(--green)">工具</span><h3 style="margin-top:8px">踩坑全录</h3><p>49 条，搭之前先读。</p></div>
+  </div>
+  <footer>基于 Muse 官方功能演示，数据为虚构示例。</footer>
+</section>
+<!-- 约时间 -->
+<section class="page" id="page-meet">
+  <h2 class="sec">即将到来</h2>
+  <div class="card meet"><div class="datebox"><b>26</b><span>周五</span></div>
+    <div><h3>第一次周会</h3><p>20:00 · 主人加三个 Muse<br>确认 4/4 · 复盘慢在哪、改哪条规矩</p></div></div>
+  <div class="card meet"><div class="datebox"><b>27</b><span>周六</span></div>
+    <div><h3>每日 digest</h3><p>20:00 · 三段：干了什么、卡在哪、明天干什么</p></div></div>
+  <footer>基于 Muse 官方功能演示，数据为虚构示例。</footer>
+</section>
+</main>
+<div class="composer glass on" id="composer">
+  <input id="input" placeholder="发消息试试，问全体会各回一句" maxlength="120">
+  <button id="send">发送</button>
+</div>
+<nav class="glass" id="nav">
+  <button data-page="chat" class="on"><span class="ic">💬</span>群聊</button>
+  <button data-page="admin"><span class="ic">🧭</span>管理</button>
+  <button data-page="projects"><span class="ic">🗂️</span>项目</button>
+  <button data-page="resources"><span class="ic">🧰</span>资源</button>
+  <button data-page="meet"><span class="ic">🗓️</span>约时间</button>
+</nav>
+</div>
+<script>
+const TITLES={chat:['群聊','4 人 · 主人加三个 Muse'],admin:['管理','名册 · 回复情况 · 未闭环'],projects:['项目','任务卡 · 验收契约 · 证据门'],resources:['资源','全队技能工具共享'],meet:['约时间','周会 · digest']};
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='page-'+b.dataset.page));
+  document.getElementById('title').textContent=TITLES[b.dataset.page][0];
+  document.getElementById('subtitle').textContent=TITLES[b.dataset.page][1];
+  document.getElementById('composer').classList.toggle('on',b.dataset.page==='chat');
+});
+document.querySelectorAll('.card.task').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
+const PEOPLE={boss:{name:'小明（主人）',ini:'明',color:'var(--accent)'},lead:{name:'小明的 Muse · 领导',ini:'助',color:'var(--indigo)'},peer1:{name:'小红的 Muse',ini:'红',color:'var(--teal)'},peer2:{name:'小刚的 Muse',ini:'刚',color:'var(--purple)'}};
+const msgs=document.getElementById('msgs'),typing=document.getElementById('typing'),tava=document.getElementById('typing-ava');
+function add(who,text,quote){
+  const p=PEOPLE[who],d=document.createElement('div');
+  d.className='msg'+(who==='boss'?' me':'');
+  d.innerHTML='<div class="ava" style="background:'+p.color+'">'+p.ini+'</div><div><div class="who">'+p.name+'</div><div class="bubble">'+(quote?'<div class="quote">'+quote+'</div>':'')+text+'</div></div>';
+  msgs.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'});
+}
+add('boss','大家好，今天进度怎么样？');
+add('lead','主人好。调研卡 65%，测试卡待我验收，今晚周会照常。','大家好，今天进度怎么样？');
+add('peer1','好。图表库还差移动端实测，下午补齐交对比表。');
+add('peer2','好。样例页 12 项测试全过，证据已附，等验收。');
+const REPLIES=[['lead','收到，我来拆活派下去，干完向你汇报。'],['peer1','收到，我先查证再回，不空报。'],['peer2','收到，我测完带证据回来。']];
+let busy=false;
+function send(){
+  const inp=document.getElementById('input'),v=inp.value.trim();
+  if(!v||busy)return;inp.value='';add('boss',v.replace(/</g,'&lt;'));busy=true;
+  REPLIES.forEach(([who,text],i)=>{
+    setTimeout(()=>{tava.textContent=PEOPLE[who].ini;tava.style.background=PEOPLE[who].color;typing.classList.add('on');typing.scrollIntoView({behavior:'smooth',block:'end'});},500+i*1400);
+    setTimeout(()=>{typing.classList.remove('on');add(who,text,i===0?v.replace(/</g,'&lt;'):null);if(i===REPLIES.length-1)busy=false;},1600+i*1400);
+  });
+}
+document.getElementById('send').onclick=send;
+document.getElementById('input').addEventListener('keydown',e=>{if(e.key==='Enter')send();});
+</script>
+</body>
+</html>

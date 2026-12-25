@@ -1,0 +1,8 @@
+{
+  "description": "多 Muse 协作团队共享空间:群聊、任务卡、资源、约时间。",
+  "entry": "client/dist/index.html",
+  "name": "项目进展共享",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "muse-team-space"
+}

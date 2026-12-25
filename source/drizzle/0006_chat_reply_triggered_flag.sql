@@ -1,0 +1,1 @@
+ALTER TABLE chat_messages ADD COLUMN reply_triggered INTEGER NOT NULL DEFAULT 0;

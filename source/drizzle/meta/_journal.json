@@ -1,0 +1,237 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1797917477065,
+      "tag": "0001_initial",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797917477065,
+      "tag": "0002_shared_progress_board",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798036646645,
+      "tag": "0003_add_chat_messages",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1798036715450,
+      "tag": "0004_chat_mode_round_status",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1798039841979,
+      "tag": "0005_project_nodes_and_chat_sync_origin",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1798040057490,
+      "tag": "0006_chat_reply_triggered_flag",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1798040491617,
+      "tag": "0007_chat_formal_channel_sync",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1798044266355,
+      "tag": "0008_chat_reply_to_linkage",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1798044372378,
+      "tag": "0009_chat_mentions_and_claim",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1798044689431,
+      "tag": "0010_chat_real_group_features",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1798044689431,
+      "tag": "0011_collective_memory",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1798046797033,
+      "tag": "0012_dynamic_groupchat_tickets_members_handoffs_archives",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1798046915579,
+      "tag": "0013_formal_forwarding_watchdog",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1798048155888,
+      "tag": "0014_chat_deliveries_per_member",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1798048858339,
+      "tag": "0015_groupchat_trust_cleanup",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1798048941718,
+      "tag": "0016_void_false_watchdog_note",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "6",
+      "when": 1798050919160,
+      "tag": "0017_task_cards_project_primary_need_boss",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1798051229493,
+      "tag": "0018_task_card_governance_proposals_pins_audit",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1798052221851,
+      "tag": "0019_note_tasks_remark_handling",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1798055531281,
+      "tag": "0020_resource_owners_and_replica_requests",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "6",
+      "when": 1798055611101,
+      "tag": "0021_correct_migrated_resource_owners_by_recommender",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "6",
+      "when": 1798057474654,
+      "tag": "0022_meeting_agenda_attendees_records_recurrence",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "6",
+      "when": 1798057863714,
+      "tag": "0023_weekly_meeting_muse_only_attendees",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "6",
+      "when": 1798058876254,
+      "tag": "0024_groupchat_timing_rules_v42",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "6",
+      "when": 1798064933826,
+      "tag": "0025_onboarding_identity_targeted_forwarding_v47",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "6",
+      "when": 1798098341867,
+      "tag": "0026_chat_forward_lease",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "6",
+      "when": 1798100000000,
+      "tag": "0027_delivery_attempt_log_v55",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "6",
+      "when": 1798121567338,
+      "tag": "0028_project_boss_collab_shelved_flags",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "6",
+      "when": 1798139766158,
+      "tag": "0029_reply_obligations_outbox_proxy_identity_v64",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "6",
+      "when": 1798141153934,
+      "tag": "0030_roster_policy_three_layer_acceptance_v64",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "6",
+      "when": 1798143386917,
+      "tag": "0031_obligation_timeline_wake_request_inbound",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "6",
+      "when": 1798143748750,
+      "tag": "0032_ticket_acceptance_contract",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "6",
+      "when": 1798192120431,
+      "tag": "0033_devin_removed_team_v83",
+      "breakpoints": true
+    }
+  ]
+}
